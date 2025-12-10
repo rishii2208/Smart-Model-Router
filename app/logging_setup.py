@@ -16,7 +16,7 @@ def configure_logging() -> None:
         processors=[
             timestamper,
             structlog.processors.add_log_level,
-            structlog.processors.EventRenamer(new_event_name="message"),
+            structlog.processors.EventRenamer(to="message"),
             structlog.processors.dict_tracebacks,
             structlog.processors.JSONRenderer(),
         ],
